@@ -1,0 +1,61 @@
+---
+name: velxio
+
+services:
+  velxio:
+    image: ghcr.io/davidmonterocrespo24/velxio:master
+    restart: unless-stopped
+    env_file:
+      - path: ./.env
+        required: true
+    ports:
+      - 3080:80
+    volumes:
+      - data_app:/app/data
+      - data_esp-idf:/opt/esp-idf
+      - data__espressif:/root/.espressif
+      - data_arduino-esp32:/opt/arduino-esp32
+      - data_ccache:/var/cache/ccache
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+volumes:
+  data_app:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: $PWD/data/app
+  data_esp-idf:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: $PWD/data/esp-idf
+  data__espressif:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: $PWD/data/_espressif
+  data_arduino-esp32:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: $PWD/data/arduino-esp32
+  data_ccache:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: $PWD/data/ccache
+
+networks:
+  default:
+    external: true
+    name: compose
