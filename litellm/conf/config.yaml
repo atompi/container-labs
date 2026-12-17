@@ -17,6 +17,7 @@ model_list:
 
 general_settings:
   proxy_batch_write_at: 60
+  proxy_config_reload_interval_seconds: 30
   database_connection_pool_limit: 10
   disable_error_logs: True
   allow_requests_on_db_unavailable: True
@@ -24,20 +25,12 @@ general_settings:
   block_robots: True
   store_model_in_db: True
   store_prompts_in_spend_logs: True
-  pass_through_endpoints:
-    - path: "/v1/rerank"
-      target: "http://localhost:4000/rerank"
-      headers:
-        Authorization: "Bearer os.environ/SELF_API_KEY"
-        content-type: application/json
-        accept: application/json
-      forward_headers: true
 
 litellm_settings:
   modify_params: True
   drop_params: True
   check_provider_endpoint: True
-  request_timeout: 3000
+  request_timeout: 6000
   set_verbose: False
   json_logs: True
   cache: True
