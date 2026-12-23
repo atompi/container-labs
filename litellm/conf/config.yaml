@@ -1,19 +1,10 @@
 model_list:
-  - model_name: sf/Qwen/Qwen3-Embedding-4B
+  - model_name: DeepSeek-Flash
     litellm_params:
-      model: hosted_vllm/Qwen/Qwen3-Embedding-4B
-      api_key: os.environ/SF_API_KEY
-      api_base: https://api.siliconflow.cn/v1
-  - model_name: sf/Qwen/Qwen3-Reranker-4B
-    litellm_params:
-      model: hosted_vllm/Qwen/Qwen3-Reranker-4B
-      api_key: os.environ/SF_API_KEY
-      api_base: https://api.siliconflow.cn/v1
-  - model_name: mx/MiniMax-M3
-    litellm_params:
-      model: openai/MiniMax-M3
+      model: minimax/DeepSeek-Flash
       api_key: os.environ/MX_API_KEY
-      api_base: https://api.minimaxi.com/v1
+      api_base: https://api.minimaxi.com/anthropic
+      weight: 5
 
 general_settings:
   proxy_batch_write_at: 60
@@ -25,6 +16,7 @@ general_settings:
   block_robots: True
   store_model_in_db: True
   store_prompts_in_spend_logs: True
+  disable_env_credential_login: True # 在 ui 上创建第一个 admin 账号后改为 True
 
 litellm_settings:
   modify_params: True
